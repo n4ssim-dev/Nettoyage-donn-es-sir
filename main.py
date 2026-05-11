@@ -36,7 +36,7 @@ df = df.drop_duplicates()
 # ---------------------------------------------------------
 
 # Calcul les valeurs manquantes (.isna()) dans le DataFrame df
-manquantes_avant = df.isna().sum()
+manquantes_avant = df.isna().sum().sum()
 
 # Interpolation linéaire pour S, I, R
 df[["S", "I", "R"]] = df[["S", "I", "R"]].interpolate(method="linear")
@@ -45,7 +45,7 @@ df[["S", "I", "R"]] = df[["S", "I", "R"]].interpolate(method="linear")
 df = df.fillna(df.median(numeric_only=True))
 
 # Nombre de valeurs manquantes après
-manquantes_apres = df.isna().sum()
+manquantes_apres = df.isna().sum().sum()
 
 
 # ---------------------------------------------------------
@@ -60,11 +60,11 @@ df.to_csv("epidemie_propre.csv", sep=";", index=False, encoding="utf-8-sig")
 
 with open("rapport_qualite.txt", "w", encoding="utf-8") as f:
     f.write("=== RAPPORT QUALITÉ DES DONNÉES ===\n\n")
-    f.write(f'Doublons supprimés :\n{manquantes_avant - manquantes_apres}')
+    f.write(f'Doublons supprimés : {manquantes_avant - manquantes_apres}')
 
-    f.write(f"\n\nValeurs manquantes avant nettoyage : \n{manquantes_avant}\n")
+    f.write(f"\n\nValeurs manquantes avant nettoyage : {manquantes_avant}\n")
 
-    f.write(f"\nValeurs manquantes après nettoyage : \n{manquantes_apres}\n\n")
+    f.write(f"\nValeurs manquantes après nettoyage : {manquantes_apres}\n\n")
     f.write("Colonnes traitées :\n")
     f.write("| date | ")
     f.write("S | ")

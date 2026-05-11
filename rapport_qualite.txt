@@ -1,31 +1,10 @@
 === RAPPORT QUALITÉ DES DONNÉES ===
 
-Doublons supprimés :
-date           0
-zone           0
-epidemie_id    0
-S              1
-I              1
-R              1
-dtype: int64
+Doublons supprimés : 3
 
-Valeurs manquantes avant nettoyage : 
-date           1
-zone           0
-epidemie_id    0
-S              1
-I              1
-R              1
-dtype: int64
+Valeurs manquantes avant nettoyage : 4
 
-Valeurs manquantes après nettoyage : 
-date           1
-zone           0
-epidemie_id    0
-S              0
-I              0
-R              0
-dtype: int64
+Valeurs manquantes après nettoyage : 1
 
 Colonnes traitées :
 | date | S | I | R | 

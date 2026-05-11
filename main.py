@@ -55,30 +55,6 @@ manquantes_apres = df.isna().sum().sum()
 df.to_csv("epidemie_propre.csv", sep=";", index=False, encoding="utf-8-sig")
 
 # ---------------------------------------------------------
-# 6) RAPPORT QUALITÉ
-# ---------------------------------------------------------
-
-with open("rapport_qualite.txt", "w", encoding="utf-8") as f:
-    f.write("=== RAPPORT QUALITÉ DES DONNÉES ===\n\n")
-    f.write(f'Doublons supprimés : {manquantes_avant - manquantes_apres}')
-
-    f.write(f"\n\nValeurs manquantes avant nettoyage : {manquantes_avant}\n")
-
-    f.write(f"\nValeurs manquantes après nettoyage : {manquantes_apres}\n\n")
-    f.write("Colonnes traitées :\n")
-    f.write("| date | ")
-    f.write("S | ")
-    f.write("I | ")
-    f.write("R | ")
-    f.write("\n\nMéthodes appliquées :\n")
-    f.write(" - Suppression des doublons exacts\n")
-    f.write(" - Interpolation linéaire des valeurs manquantes (S, I, R)\n")
-    f.write(" - Remplacement final des valeurs manquantes restantes par la médiane\n\n")
-    f.write("Fichier propre exporté : epidemie_propre.csv\n")
-
-print('Rapport généré avec succès !')
-
-# ---------------------------------------------------------
 # 7) Bonus : JOUR MAX
 # ---------------------------------------------------------
 
@@ -104,3 +80,28 @@ def JourPicInfection():
 
 jour_max = JourPicInfection()
 print(f"Le pic d`infection est le {jour_max}ème jour.");
+
+# ---------------------------------------------------------
+# 6) RAPPORT QUALITÉ
+# ---------------------------------------------------------
+
+with open("rapport_qualite.txt", "w", encoding="utf-8") as f:
+    f.write("=== RAPPORT QUALITÉ DES DONNÉES ===\n\n")
+    f.write(f'Doublons supprimés : {manquantes_avant - manquantes_apres}')
+
+    f.write(f"\n\nValeurs manquantes avant nettoyage : {manquantes_avant}\n")
+
+    f.write(f"\nValeurs manquantes après nettoyage : {manquantes_apres}\n")
+    f.write(f"\nJour du pic d'infection(I) où elle est à sa valeur maximal : {jour_max}\n\n")
+    f.write("Colonnes traitées :\n")
+    f.write("| date | ")
+    f.write("S | ")
+    f.write("I | ")
+    f.write("R | ")
+    f.write("\n\nMéthodes appliquées :\n")
+    f.write(" - Suppression des doublons exacts\n")
+    f.write(" - Interpolation linéaire des valeurs manquantes (S, I, R)\n")
+    f.write(" - Remplacement final des valeurs manquantes restantes par la médiane\n\n")
+    f.write("Fichier propre exporté : epidemie_propre.csv\n")
+
+print('Rapport généré avec succès !')

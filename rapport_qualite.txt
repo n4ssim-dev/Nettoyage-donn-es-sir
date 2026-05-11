@@ -6,6 +6,8 @@ Valeurs manquantes avant nettoyage : 4
 
 Valeurs manquantes après nettoyage : 1
 
+Jour du pic d'infection(I) où elle est à sa valeur maximal : 6
+
 Colonnes traitées :
 | date | S | I | R | 
 

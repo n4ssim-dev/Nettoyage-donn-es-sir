@@ -1,0 +1,38 @@
+=== RAPPORT QUALITÉ DES DONNÉES ===
+
+Doublons supprimés :
+date           0
+zone           0
+epidemie_id    0
+S              1
+I              1
+R              1
+dtype: int64
+
+Valeurs manquantes avant nettoyage : 
+date           1
+zone           0
+epidemie_id    0
+S              1
+I              1
+R              1
+dtype: int64
+
+Valeurs manquantes après nettoyage : 
+date           1
+zone           0
+epidemie_id    0
+S              0
+I              0
+R              0
+dtype: int64
+
+Colonnes traitées :
+| date | S | I | R | 
+
+Méthodes appliquées :
+ - Suppression des doublons exacts
+ - Interpolation linéaire des valeurs manquantes (S, I, R)
+ - Remplacement final des valeurs manquantes restantes par la médiane
+
+Fichier propre exporté : epidemie_propre.csv
